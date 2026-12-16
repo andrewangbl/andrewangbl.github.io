@@ -57,9 +57,10 @@ body{background-color:#f1ede2;background-image:linear-gradient(#fffdf522,#fffdf5
   display:grid;
   grid-template-columns:repeat(100,minmax(0,1fr));
   align-items:start;
-  row-gap:clamp(30px,4vw,42px);
-  margin:22px 0 4px;
-  padding:18px 0 10px;
+  row-gap:clamp(13px,2vh,18px);
+  margin:14px auto 4px;
+  max-width:760px;
+  padding:12px 0 6px;
   background:radial-gradient(#7ba4c745 .85px,transparent 1px) center / 15px 15px;
 }
 .hardware-collage a {
@@ -67,7 +68,7 @@ body{background-color:#f1ede2;background-image:linear-gradient(#fffdf522,#fffdf5
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:12px;
+  gap:9px;
   min-width:0;
   cursor:zoom-in;
   text-decoration:none;
@@ -75,20 +76,26 @@ body{background-color:#f1ede2;background-image:linear-gradient(#fffdf522,#fffdf5
 .hardware-collage :is(img,svg) {
   display:block;
   width:100%;
-  height:var(--size);
+  height:min(var(--size),var(--limit,100vh));
   object-fit:contain;
   transform:rotate(var(--tilt));
   transition:transform .18s ease;
   filter:drop-shadow(1px 2px 2px #17365230);
 }
-.hardware-collage .gripper{grid-column:1/32;--size:28cqi;--tilt:-5deg;margin-top:1cqi}
-.hardware-collage .robotiq{grid-column:34/67;--size:29cqi;--tilt:3deg}
-.hardware-collage .hand{grid-column:68/101;--size:32cqi;--tilt:5deg;margin-top:-1.5cqi;gap:0}
-.hardware-collage .mount{grid-column:1/30;--size:25cqi;--tilt:-5deg;margin-top:-7cqi}
-.hardware-collage .bottle{grid-column:32/53;--size:15cqi;--tilt:4deg;margin-top:3cqi}
-.hardware-collage .halbach{grid-column:56/79;--size:17cqi;--tilt:-4deg;margin-top:1cqi}
-.hardware-collage .tip{grid-column:81/101;--size:18cqi;--tilt:7deg}
+.hardware-collage .gripper{grid-column:9/36;--size:23cqi;--limit:23vh;--tilt:-5deg;margin-top:1cqi}
+.hardware-collage .robotiq{grid-column:36/65;--size:24cqi;--limit:24vh;--tilt:3deg}
+.hardware-collage .hand{grid-column:65/94;--size:26cqi;--limit:26vh;--tilt:5deg;margin-top:-1.5cqi;gap:0}
+@media(min-width:651px){
+  .hardware-collage .hand .photo-label{width:max-content;max-width:118%}
+  .hardware-collage .gripper img{width:110%}
+  .hardware-collage .hand{position:relative;left:-4%}
+}
+.hardware-collage .mount{grid-column:4/32;--size:20cqi;--limit:20vh;--tilt:-5deg;margin-top:max(-5cqi,-5vh)}
+.hardware-collage .bottle{grid-column:32/53;--size:12cqi;--limit:12vh;--tilt:4deg;margin-top:min(3cqi,3vh)}
+.hardware-collage .halbach{grid-column:54/76;--size:14cqi;--limit:14vh;--tilt:-4deg;margin-top:1cqi}
+.hardware-collage .tip{grid-column:76/96;--size:12cqi;--limit:12vh;--tilt:7deg;margin-top:min(3cqi,3vh)}
 .hardware-collage :is(.bottle,.halbach) img{
+  width:min(94%,calc(var(--limit) * 1.42));
   object-fit:cover;
   padding:4px;
   background:white;
@@ -112,14 +119,14 @@ body{background-color:#f1ede2;background-image:linear-gradient(#fffdf522,#fffdf5
   .hardware-collage .photo-label{font-size:17px}
 }
 @media(max-width:650px){
-  .hardware-collage{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
-  .hardware-collage a:nth-child(n){grid-column:auto;margin:0;gap:10px;--size:37cqi}
-  .hardware-collage a.gripper{grid-column:1/-1;--size:51cqi}
-  .hardware-collage a.robotiq{--size:44cqi}
-  .hardware-collage a.hand{--size:48cqi;gap:0;margin-top:-1cqi}
-  .hardware-collage a.mount{--size:43cqi}
-  .hardware-collage a.bottle{--size:30cqi;margin-top:10cqi}
-  .hardware-collage .bottle img{width:90%}
+  .hardware-collage{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 8px}
+  .hardware-collage a:nth-child(n){grid-column:span 3;margin:0;gap:8px;--size:min(30cqi,15vh);--limit:100vh}
+  .hardware-collage a:nth-child(-n+3){grid-column:span 2;--size:29cqi}
+  .hardware-collage a.hand{gap:4px;--size:30cqi}
+  .hardware-collage a.mount{--size:min(35cqi,17vh);margin-top:-3cqi}
+  .hardware-collage a.bottle{--size:min(26cqi,13vh);margin-top:2cqi}
+  .hardware-collage a.tip{--size:min(24cqi,12vh);margin-top:min(6cqi,3vh)}
+  .hardware-collage :is(.bottle,.halbach) img{width:min(90%,calc(var(--size) * 1.32))}
   .hardware-collage .photo-label{font-size:clamp(16px,4.2vw,18px)}
 }
 @media(prefers-reduced-motion:reduce){.hardware-collage :is(img,svg){transition:none}}
