@@ -50,3 +50,77 @@ body{background-color:#f1ede2;background-image:linear-gradient(#fffdf522,#fffdf5
 .masthead h1{font-size:40px;line-height:1.2}main h2{font-size:28px;line-height:1.2}
 @media(max-width:680px){.masthead h1{font-size:32px}}
 @media(max-width:440px){.masthead h1{font-size:27px}}
+
+/* Other Things */
+.hardware-collage {
+  container-type:inline-size;
+  display:grid;
+  grid-template-columns:repeat(100,minmax(0,1fr));
+  align-items:start;
+  row-gap:clamp(30px,4vw,42px);
+  margin:22px 0 4px;
+  padding:18px 0 10px;
+  background:radial-gradient(#7ba4c745 .85px,transparent 1px) center / 15px 15px;
+}
+.hardware-collage a {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  cursor:zoom-in;
+  text-decoration:none;
+}
+.hardware-collage :is(img,svg) {
+  display:block;
+  width:100%;
+  height:var(--size);
+  object-fit:contain;
+  transform:rotate(var(--tilt));
+  transition:transform .18s ease;
+  filter:drop-shadow(1px 2px 2px #17365230);
+}
+.hardware-collage .gripper{grid-column:1/32;--size:28cqi;--tilt:-5deg;margin-top:1cqi}
+.hardware-collage .robotiq{grid-column:34/67;--size:29cqi;--tilt:3deg}
+.hardware-collage .hand{grid-column:68/101;--size:32cqi;--tilt:5deg;margin-top:-1.5cqi;gap:0}
+.hardware-collage .mount{grid-column:1/30;--size:25cqi;--tilt:-5deg;margin-top:-7cqi}
+.hardware-collage .bottle{grid-column:32/53;--size:15cqi;--tilt:4deg;margin-top:3cqi}
+.hardware-collage .halbach{grid-column:56/79;--size:17cqi;--tilt:-4deg;margin-top:1cqi}
+.hardware-collage .tip{grid-column:81/101;--size:18cqi;--tilt:7deg}
+.hardware-collage :is(.bottle,.halbach) img{
+  object-fit:cover;
+  padding:4px;
+  background:white;
+  border:1px solid #324a6126;
+}
+.hardware-collage .halbach img{object-position:center 85%}
+.hardware-collage :is(.bottle,.halbach)::after{
+  content:"";position:absolute;top:-6px;width:36%;height:13px;
+  background:#efe3b9c9;transform:rotate(-7deg);pointer-events:none;
+  clip-path:polygon(0 0,100% 0,98% 35%,100% 63%,98% 100%,0 100%,2% 60%);
+}
+.hardware-collage .halbach::after{transform:rotate(6deg);background:#c1dbeecc}
+.hardware-collage .photo-label{
+  max-width:100%;color:#193b68;font:18px/1.1 VT323,monospace;
+  text-align:center;text-wrap:balance;overflow-wrap:anywhere;
+  background:#fffef9;padding:1px 3px;
+}
+.hardware-collage a:is(:hover,:focus-visible) :is(img,svg){transform:scale(1.025)}
+@media(max-width:740px){
+  nav{flex-wrap:wrap;gap:5px 16px}
+  .hardware-collage .photo-label{font-size:17px}
+}
+@media(max-width:650px){
+  .hardware-collage{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .hardware-collage a:nth-child(n){grid-column:auto;margin:0;gap:10px;--size:37cqi}
+  .hardware-collage a.gripper{grid-column:1/-1;--size:51cqi}
+  .hardware-collage a.robotiq{--size:44cqi}
+  .hardware-collage a.hand{--size:48cqi;gap:0;margin-top:-1cqi}
+  .hardware-collage a.mount{--size:43cqi}
+  .hardware-collage a.bottle{--size:30cqi;margin-top:10cqi}
+  .hardware-collage .bottle img{width:90%}
+  .hardware-collage .photo-label{font-size:clamp(16px,4.2vw,18px)}
+}
+@media(prefers-reduced-motion:reduce){.hardware-collage :is(img,svg){transition:none}}
+.hobbies{margin:22px 0 0}
