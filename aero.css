@@ -63,14 +63,14 @@ body{background-color:#f1ede2;background-image:linear-gradient(#fffdf522,#fffdf5
   padding:12px 0 6px;
   background:radial-gradient(#7ba4c745 .85px,transparent 1px) center / 15px 15px;
 }
-.hardware-collage a {
+.hardware-collage figure {
+  margin:0;
   position:relative;
   display:flex;
   flex-direction:column;
   align-items:center;
   gap:9px;
   min-width:0;
-  cursor:zoom-in;
   text-decoration:none;
 }
 .hardware-collage :is(img,svg) {
@@ -79,7 +79,6 @@ body{background-color:#f1ede2;background-image:linear-gradient(#fffdf522,#fffdf5
   height:min(var(--size),var(--limit,100vh));
   object-fit:contain;
   transform:rotate(var(--tilt));
-  transition:transform .18s ease;
   filter:drop-shadow(1px 2px 2px #17365230);
 }
 .hardware-collage .gripper{grid-column:9/36;--size:23cqi;--limit:23vh;--tilt:-5deg;margin-top:1cqi}
@@ -113,21 +112,19 @@ body{background-color:#f1ede2;background-image:linear-gradient(#fffdf522,#fffdf5
   text-align:center;text-wrap:balance;overflow-wrap:anywhere;
   background:#fffef9;padding:1px 3px;
 }
-.hardware-collage a:is(:hover,:focus-visible) :is(img,svg){transform:scale(1.025)}
 @media(max-width:740px){
   nav{flex-wrap:wrap;gap:5px 16px}
   .hardware-collage .photo-label{font-size:17px}
 }
 @media(max-width:650px){
   .hardware-collage{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 8px}
-  .hardware-collage a:nth-child(n){grid-column:span 3;margin:0;gap:8px;--size:min(30cqi,15vh);--limit:100vh}
-  .hardware-collage a:nth-child(-n+3){grid-column:span 2;--size:29cqi}
-  .hardware-collage a.hand{gap:4px;--size:30cqi}
-  .hardware-collage a.mount{--size:min(35cqi,17vh);margin-top:-3cqi}
-  .hardware-collage a.bottle{--size:min(26cqi,13vh);margin-top:2cqi}
-  .hardware-collage a.tip{--size:min(24cqi,12vh);margin-top:min(6cqi,3vh)}
+  .hardware-collage figure:nth-child(n){grid-column:span 3;margin:0;gap:8px;--size:min(30cqi,15vh);--limit:100vh}
+  .hardware-collage figure:nth-child(-n+3){grid-column:span 2;--size:29cqi}
+  .hardware-collage figure.hand{gap:4px;--size:30cqi}
+  .hardware-collage figure.mount{--size:min(35cqi,17vh);margin-top:-3cqi}
+  .hardware-collage figure.bottle{--size:min(26cqi,13vh);margin-top:2cqi}
+  .hardware-collage figure.tip{--size:min(24cqi,12vh);margin-top:min(6cqi,3vh)}
   .hardware-collage :is(.bottle,.halbach) img{width:min(90%,calc(var(--size) * 1.32))}
   .hardware-collage .photo-label{font-size:clamp(16px,4.2vw,18px)}
 }
-@media(prefers-reduced-motion:reduce){.hardware-collage :is(img,svg){transition:none}}
 .hobbies{margin:22px 0 0}
